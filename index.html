@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hacker Dashboard — Multi-screen</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="matrix"></canvas>
+
+  <div id="ui">
+    <header>
+      <div class="title">SYSTEM MONITOR • /dev/ttyHAX</div>
+      <div class="controls">ESC toggle UI • Space pause • R reset • M mute</div>
+    </header>
+
+    <div class="layout">
+      <section class="left-col">
+        <div class="panel terminal" id="terminal">
+          <div class="panel-title">TERMINAL</div>
+          <div class="panel-body" id="terminal-body" aria-live="polite"></div>
+        </div>
+
+        <div class="panel logs" id="logs">
+          <div class="panel-title">LIVE LOGS</div>
+          <div class="panel-body" id="logs-body"></div>
+        </div>
+      </section>
+
+      <section class="center-col">
+        <div class="panel stats">
+          <div class="panel-title">SYSTEM DASHBOARD</div>
+          <div class="panel-body stats-body">
+            <canvas id="cpuChart"></canvas>
+            <div class="meters">
+              <div class="meter">
+                <div class="label">CPU</div>
+                <div class="bar-bg"><div id="cpuBar" class="bar"></div></div>
+                <div class="value" id="cpuVal">0%</div>
+              </div>
+              <div class="meter">
+                <div class="label">RAM</div>
+                <div class="bar-bg"><div id="ramBar" class="bar"></div></div>
+                <div class="value" id="ramVal">0%</div>
+              </div>
+              <div class="meter">
+                <div class="label">NET</div>
+                <div class="bar-bg"><div id="netBar" class="bar"></div></div>
+                <div class="value" id="netVal">0 kb/s</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel network" id="network">
+          <div class="panel-title">NETWORK TRAFFIC</div>
+          <div class="panel-body" id="network-body"></div>
+        </div>
+      </section>
+
+      <section class="right-col">
+        <div class="panel alerts" id="alerts">
+          <div class="panel-title">ALERTS</div>
+          <div class="panel-body" id="alerts-body"></div>
+        </div>
+
+        <div class="panel map" id="map">
+          <div class="panel-title">IP MAP</div>
+          <div class="panel-body" id="map-body">
+            <canvas id="mapCanvas"></canvas>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <div class="small">Fake demo • Not real intrusion tools • Press R to restart terminal output</div>
+    </footer>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
